@@ -45,31 +45,50 @@ export const rivals = [
   {
     id: "titan",
     look: "breacher",
-    health: 260,
+    health: 220,
     speed: 0.7,
-    damage: 20,
-    size: 1.25,
+    damage: 18,
+    size: 1.2,
     tint: "#b44dff",
     sightRange: 55,
     attackRange: 30,
   },
+  {
+    id: "dino",
+    look: "breacher",
+    health: 300,
+    speed: 1.6,
+    damage: 25,
+    size: 1.25,
+    tint: "#3cb043",
+    sightRange: 60,
+    attackRange: 10,
+  },
   ];
 
-// WAVES · easy start, harder end.
+// WAVES · easy start, harder end, DINO BOSS last.
 export const waves = [
-  { rival: "spark", count: 2, delay: 3 },
-  { rival: "spark", count: 4, delay: 8 },
-  { rival: "storm", count: 3, delay: 10 },
+  { rival: "spark", count: 3, delay: 3 },
+  { rival: "storm", count: 3, delay: 8 },
   { rival: "storm", count: 5, delay: 10 },
-  { rival: "titan", count: 6, delay: 15 },
+  { rival: "titan", count: 4, delay: 12 },
+  { rival: "dino", count: 6, delay: 15 },
   ];
 
 // reason = WHY these rivals and waves make a fun curve.
-export const reason = "Fast weak sparks first, then storm fighters, and big slow titans at the end for a boss fight.";
+export const reason = "Sparks and storm fighters warm you up, titans get harder, and a dino pack is the final boss fight.";
 
-// THINK · CODE · How does a rival decide what to do?
-//  Runs 4 times a second for every rival. Tell ChatGPT in words:
-//  "dodge when I am close", "run away when its health is low"…
-//  No order = the rival keeps its normal patrol → chase → attack.
+// THINK · CODE · The DINO hunts: when it sees you it charges,
+// roars, and leaps at you when close.
 export function think(rival, player, api) {
+  if (rival.maxHealth < 300) {
+    return;
+  }
+  if (rival.sees && rival.distance < 40) {
+    api.moveToward(rival, player);
+    api.say("ROAAAR!", rival);
+    if (rival.distance < 8) {
+      api.jump(rival);
+    }
+  }
 }
