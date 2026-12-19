@@ -27,13 +27,13 @@
 // =============================================================
 
 export const online = {
-  nickname: "",
-  color: "#2ee6ff",
-  codeLength: 0,
-  sendRate: 0,
-  tagsToWin: 0,
+  nickname: "NeonStorm27",
+  color: "#ff6a00",
+  codeLength: 6,
+  sendRate: 20,
+  tagsToWin: 5,
   maxPlayers: 4,
-  reason: "",
+  reason: "Six letter code keeps strangers out and five tags makes quick rounds.",
 };
 
 // MATCH RULE · CODE · Runs on your screen each time you tag out
