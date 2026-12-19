@@ -21,33 +21,51 @@
 
 export const rivals = [
   {
-    id: "rookie",
+    id: "spark",
+    look: "irregular",
+    health: 70,
+    speed: 1.3,
+    damage: 6,
+    size: 0.9,
+    tint: "#00e5ff",
+    sightRange: 35,
+    attackRange: 15,
+  },
+  {
+    id: "storm",
     look: "vanguard",
-    health: 0,
-    speed: 0,
-    damage: 0,
+    health: 130,
+    speed: 1,
+    damage: 12,
     size: 1,
-    tint: "#ff5533",
-    sightRange: 40,
+    tint: "#ff6a00",
+    sightRange: 45,
     attackRange: 25,
   },
-];
+  {
+    id: "titan",
+    look: "breacher",
+    health: 260,
+    speed: 0.7,
+    damage: 20,
+    size: 1.25,
+    tint: "#b44dff",
+    sightRange: 55,
+    attackRange: 30,
+  },
+  ];
 
-// WAVES · groups of rivals that come one after another.
-//  rival = the id of a rival from the list above
-//  count = how many rivals in this wave         → 1 to 8
-//  delay = seconds of rest before it starts     → 0 to 20
-//  Make 3 to 6 waves. Think of a curve: easy start, harder end.
-//  The last wave needs more rivals than the first one.
+// WAVES · easy start, harder end.
 export const waves = [
-  { rival: "rookie", count: 0, delay: 0 },
-  { rival: "rookie", count: 0, delay: 0 },
-  { rival: "rookie", count: 0, delay: 0 },
-];
+  { rival: "spark", count: 2, delay: 3 },
+  { rival: "spark", count: 4, delay: 8 },
+  { rival: "storm", count: 3, delay: 10 },
+  { rival: "storm", count: 5, delay: 10 },
+  { rival: "titan", count: 6, delay: 15 },
+  ];
 
 // reason = WHY these rivals and waves make a fun curve.
-// At least 5 words. Your teacher reads it.
-export const reason = "";
+export const reason = "Fast weak sparks first, then storm fighters, and big slow titans at the end for a boss fight.";
 
 // THINK · CODE · How does a rival decide what to do?
 //  Runs 4 times a second for every rival. Tell ChatGPT in words:
