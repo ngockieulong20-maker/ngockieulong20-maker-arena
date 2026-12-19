@@ -27,24 +27,35 @@
 // and goes on key 1.
 export const armory = {
   name: "Laser Rifle",
-  damage: 0,
-  rpm: 0,
-  magSize: 0,
-  reason: "",
+  damage: 30,
+  rpm: 700,
+  magSize: 30,
+  reason: "Balanced rifle with steady hits, easy to aim for everyone.",
 };
 
 // STEP 2 · Your own blaster, on key 4.
-//  base = which blaster it copies: "smg", "rifle" or "pistol"
-//  glow = the colour of its lasers, like "#00ffcc"
-//  Same number ranges and the same DPS rule as STEP 1.
+// base = which blaster it copies: "smg", "rifle" or "pistol"
+// glow = the colour of its lasers, like "#00ffcc"
+// Same number ranges and the same DPS rule as STEP 1.
 export const myBlaster = {
-  name: "",
+  name: "Storm Breaker",
   base: "smg",
-  damage: 0,
-  rpm: 0,
-  magSize: 0,
-  glow: "#ffffff",
-  reason: "",
+  damage: 18,
+  rpm: 1100,
+  magSize: 45,
+  glow: "#00e5ff",
+  reason: "Super fast cyan lasers that spray the arena like a neon storm.",
+};
+
+// EXTRA · twin on key 3: same DPS, opposite feel.
+export const twinBlaster = {
+  name: "NAH ID WIN",
+  base: "pistol",
+  damage: 55,
+  rpm: 400,
+  magSize: 12,
+  glow: "#ff6a00",
+  reason: "Slow but huge orange shots, every hit feels like winning.",
 };
 
 // EXTRA (only if you finish early) · a twin on key 3: same DPS,
