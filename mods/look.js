@@ -47,7 +47,7 @@ export const look = {
   laserWidth: 0.1,
   studs: true,
   labels: true,
-  crateWords: ["NEON", "STORM", "ZAP", "BOOM", "ARENA"],
+  crateWords: ["NAH ID WIN", "NEON", "STORM", "GG", "LEGEND", "ZAP", "BOOM", "ARENA"],
   face: true,
   hud: true,
 };
