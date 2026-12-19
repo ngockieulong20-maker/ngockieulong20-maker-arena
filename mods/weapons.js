@@ -33,38 +33,38 @@ export const armory = {
   reason: "Balanced rifle with steady hits, easy to aim for everyone.",
 };
 
-// STEP 2 · Your own blaster, on key 4.
+// STEP 2 · Your own blaster, on key 4: the BAZOOKA.
 // base = which blaster it copies: "smg", "rifle" or "pistol"
 // glow = the colour of its lasers, like "#00ffcc"
-// Same number ranges and the same DPS rule as STEP 1.
 export const myBlaster = {
-  name: "Storm Breaker",
-  base: "smg",
-  damage: 18,
-  rpm: 1100,
-  magSize: 45,
-  glow: "#00e5ff",
-  reason: "Super fast cyan lasers that spray the arena like a neon storm.",
-};
-
-// EXTRA · twin on key 3: same DPS, opposite feel.
-export const twinBlaster = {
-  name: "NAH ID WIN",
+  name: "Storm Bazooka",
   base: "pistol",
-  damage: 55,
-  rpm: 400,
-  magSize: 12,
+  damage: 60,
+  rpm: 300,
+  magSize: 10,
   glow: "#ff6a00",
-  reason: "Slow but huge orange shots, every hit feels like winning.",
+  reason: "Slow heavy rockets that blast rivals away like a bazooka.",
 };
 
-// EXTRA (only if you finish early) · a twin on key 3: same DPS,
-// opposite feel. Ask ChatGPT to add `export const twinBlaster`
-// with the same fields as myBlaster. Key 3 is free until then.
+// EXTRA · key 3: the SHOTGUN. Same DPS idea, short and punchy.
+export const twinBlaster = {
+  name: "Storm Shotgun",
+  base: "pistol",
+  damage: 50,
+  rpm: 400,
+  magSize: 8,
+  glow: "#00e5ff",
+  reason: "Big close range hits, only eight shells, then reload.",
+};
 
-// STEP 3 · CODE · What happens when YOUR blaster (key 4) hits a rival?
-//  Tell ChatGPT in words: "freeze it for 1 second", "push it back",
-//  "bounce to the next rival"… It writes the code inside onHit and
-//  gives you back this WHOLE file. The api it may use is in HOOKS.md.
+// STEP 3 · CODE · BAZOOKA blast: when key 4 hits a rival,
+// throw it back, and the blast hurts and throws the rival next to it.
 export function onHit(rival, shot, api, player) {
+  api.push(rival, player, 9);
+  const next = api.nearestRival(rival);
+  if (next && api.distance(rival, next) < 6) {
+    api.zap(rival, next);
+    api.damage(next, 25);
+    api.push(next, rival, 7);
+  }
 }
