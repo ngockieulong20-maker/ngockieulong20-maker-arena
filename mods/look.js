@@ -33,21 +33,21 @@
 // =============================================================
 
 export const look = {
-  style: "realistic", // "realistic" or "blocky"
+  style: "blocky", // "realistic" or "blocky"
 
-  // blocky look: these are the starting values, change them
-  sky: "#8fd3ff",
-  floor: "#7f94ad",
-  walls: "#d9b98a",
-  crates: "#f0892a",
-  crates2: "#3f7fd0",
-  gun: "#ff7a1a",
-  brightness: 1,
-  clouds: 12,
-  laserWidth: 0.07,
+  // Neon Storm theme: stormy purple night, orange and cyan neon
+  sky: "#2b1a4a",
+  floor: "#1e2433",
+  walls: "#3a3f5c",
+  crates: "#ff6a00",
+  crates2: "#00e5ff",
+  gun: "#ff6a00",
+  brightness: 1.2,
+  clouds: 20,
+  laserWidth: 0.1,
   studs: true,
   labels: true,
-  crateWords: ["CRATE", "BLOCK 6x6", "TOY", "ARENA"],
+  crateWords: ["NEON", "STORM", "ZAP", "BOOM", "ARENA"],
   face: true,
   hud: true,
 };
