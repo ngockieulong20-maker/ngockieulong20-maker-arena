@@ -68,11 +68,11 @@ export const rivals = [
 
 // WAVES · easy start, harder end, DINO BOSS last.
 export const waves = [
-  { rival: "spark", count: 3, delay: 3 },
-  { rival: "storm", count: 3, delay: 8 },
-  { rival: "storm", count: 5, delay: 10 },
-  { rival: "titan", count: 4, delay: 12 },
-  { rival: "dino", count: 6, delay: 15 },
+  { rival: "dino", count: 2, delay: 0 },
+  { rival: "spark", count: 4, delay: 5 },
+  { rival: "dino", count: 3, delay: 8 },
+  { rival: "titan", count: 4, delay: 8 },
+  { rival: "dino", count: 6, delay: 10 },
   ];
 
 // reason = WHY these rivals and waves make a fun curve.
